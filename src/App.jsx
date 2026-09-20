@@ -1,0 +1,39 @@
+import { Routes, Route } from 'react-router-dom'
+import { Toaster } from 'react-hot-toast'
+import Header from './components/Header.jsx'
+import Footer from './components/Footer.jsx'
+import MobileActionBar from './components/MobileActionBar.jsx'
+import ScrollManager from './components/ScrollManager.jsx'
+import Home from './pages/Home.jsx'
+import Book from './pages/Book.jsx'
+import Checkout from './pages/Checkout.jsx'
+import Confirmation from './pages/Confirmation.jsx'
+import NotFound from './pages/NotFound.jsx'
+
+export default function App() {
+  return (
+    <>
+      <ScrollManager />
+      <Header />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/book" element={<Book />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/confirmation" element={<Confirmation />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+      <MobileActionBar />
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          duration: 4000,
+          style: { borderRadius: 0, background: '#080808', color: '#fff', fontWeight: 600 },
+          error: { iconTheme: { primary: '#B36BF0', secondary: '#080808' } },
+        }}
+      />
+    </>
+  )
+}
