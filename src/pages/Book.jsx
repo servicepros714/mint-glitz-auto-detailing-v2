@@ -14,7 +14,9 @@ import { loadDraft, saveDraft } from '../lib/draft'
 
 const STEPS = ['Service', 'Date', 'Time', 'Your info']
 
-const reachable = (d) => (!d.services.length ? 1 : !d.date ? 2 : !d.time ? 3 : 4)
+// A detail (Basic or Premium) is required; the Exterior Wash is an add-on only.
+const hasDetailIn = (d) => d.services.some((id) => id === 'basic' || id === 'premium')
+const reachable = (d) => (!hasDetailIn(d) ? 1 : !d.date ? 2 : !d.time ? 3 : 4)
 
 const formatPhone = (raw) => {
   const d = raw.replace(/\D/g, '').slice(0, 10)
@@ -38,7 +40,9 @@ export default function Book() {
   const [draft, setDraft] = useState(() => {
     const d = loadDraft()
     const pre = params.get('service')
-    if (pre && SERVICES.some((s) => s.id === pre) && d.services.length === 0) d.services = [pre]
+    if (pre && SERVICES.some((s) => s.id === pre && !s.addon) && d.services.length === 0) {
+      d.services = params.get('exterior') === '1' ? [pre, 'exterior'] : [pre]
+    }
     return d
   })
   const [step, setStep] = useState(() => {
@@ -56,7 +60,6 @@ export default function Book() {
 
   useEffect(() => { saveDraft(draft) }, [draft])
   useEffect(() => { window.scrollTo(0, 0) }, [step, showAddon])
-  useEffect(() => { document.title = 'Book online | Mint Glitz Auto Detailing' }, [])
 
   // Calendar bounds in business time. If today has no bookable slots left, start tomorrow.
   const { minDate, maxDate } = useMemo(() => {

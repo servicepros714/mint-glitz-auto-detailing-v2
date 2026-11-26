@@ -21,7 +21,6 @@ export default function Confirmation() {
   const [message, setMessage] = useState('')
   const ran = useRef(false)
 
-  useEffect(() => { document.title = 'Booking confirmed | Mint Glitz Auto Detailing' }, [])
 
   // Wallets and bank redirects return here with ?payment_intent=... and no booking yet.
   useEffect(() => {

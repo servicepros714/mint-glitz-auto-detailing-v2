@@ -54,7 +54,7 @@ function PayForm({ clientSecret, payTotal, email, onPaid, onBack }) {
       setBusy(false)
       return
     }
-    if (paymentIntent?.status === 'succeeded') {
+    if (paymentIntent && ['succeeded', 'processing'].includes(paymentIntent.status)) {
       await onPaid(paymentIntent.id)
     } else {
       setError('Your payment is still processing. Please call us before trying again so you are not charged twice.')
@@ -98,7 +98,6 @@ export default function Checkout() {
   const [saving, setSaving] = useState(false)
   const [bookingError, setBookingError] = useState(null)
 
-  useEffect(() => { document.title = 'Checkout | Mint Glitz Auto Detailing' }, [])
   useEffect(() => { if (!complete) navigate('/book', { replace: true }) }, [complete, navigate])
 
   const sub = subtotal(draft.services)

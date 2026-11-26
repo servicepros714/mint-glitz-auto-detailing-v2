@@ -9,16 +9,16 @@ export default function Hero() {
       <div className="hero-slab" aria-hidden="true" />
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="hero-place">
+          <h1 className="hero-place">
             <MapPin size={18} aria-hidden="true" />
             Mobile auto detailing in {SITE.cityLine}
-          </p>
-          <h1 className="hero-title">
+          </h1>
+          <p className="hero-title">
             <span className="hero-line">Your car,</span>
             <span className="hero-line hero-line--violet">back to mint.</span>
-          </h1>
+          </p>
           <p className="hero-lede">
-            Interior details and hand-washed exteriors, done where your car is parked.
+            Interior details and hand-washed exteriors, done where your car is parked, with our own water and power.
             Pick a service, pick a time, and pay now to save $15 or pay later.
           </p>
           <div className="hero-actions">

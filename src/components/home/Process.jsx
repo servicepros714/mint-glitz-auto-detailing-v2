@@ -1,8 +1,8 @@
 const STEPS = [
-  { title: 'Pick your service', text: 'Basic Detail, Premium Detail, an Exterior Wash, or a detail plus the wash.' },
+  { title: 'Pick your service', text: 'Basic Detail or Premium Detail, with the Exterior Wash added if you want the outside done.' },
   { title: 'Choose a day and time', text: 'Open start times show live on the calendar, seven days a week.' },
   { title: 'Tell us where to come', text: 'Add your vehicle and the address where it will be parked.' },
-  { title: 'We show up and get to work', text: 'Pay online and take $15 off with code PREPAY, or pay later.' },
+  { title: 'We show up and get to work', text: 'We bring our own water and power. Pay online with code PREPAY for $15 off, or pay later.' },
 ]
 
 export default function Process() {

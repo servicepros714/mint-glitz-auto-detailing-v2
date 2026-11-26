@@ -9,15 +9,22 @@ import Book from './pages/Book.jsx'
 import Checkout from './pages/Checkout.jsx'
 import Confirmation from './pages/Confirmation.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Landing from './pages/Landing.jsx'
+import Seo from './components/Seo.jsx'
+import { LANDING_PAGES } from './lib/pages'
 
 export default function App() {
   return (
     <>
+      <Seo />
       <ScrollManager />
       <Header />
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
+          {LANDING_PAGES.map((p) => (
+            <Route key={p.path} path={p.path} element={<Landing page={p} />} />
+          ))}
           <Route path="/book" element={<Book />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/confirmation" element={<Confirmation />} />
