@@ -32,34 +32,44 @@ const appearance = {
   },
 }
 
-function PayForm({ clientSecret, payTotal, email, onPaid, onBack }) {
+function PayForm({ payTotal, email, onPaid, onBack }) {
   const stripe = useStripe()
   const elements = useElements()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [hasExpress, setHasExpress] = useState(false)
 
+  // Card form and Express Checkout buttons both end here. Stripe requires elements.submit() first;
+  // Elements was created with the clientSecret, so confirmPayment gets only { elements }.
   async function pay() {
     if (!stripe || !elements || busy) return
     setBusy(true)
     setError('')
-    const { error: stripeError, paymentIntent } = await stripe.confirmPayment({
-      elements,
-      clientSecret,
-      confirmParams: { return_url: `${window.location.origin}/confirmation`, receipt_email: email },
-      redirect: 'if_required',
-    })
-    if (stripeError) {
-      setError(stripeError.message || 'The payment could not be completed.')
+    try {
+      const { error: submitError } = await elements.submit()
+      if (submitError) {
+        setError(submitError.message || 'Check your payment details.')
+        return
+      }
+      const { error: stripeError, paymentIntent } = await stripe.confirmPayment({
+        elements,
+        confirmParams: { return_url: `${window.location.origin}/confirmation`, receipt_email: email },
+        redirect: 'if_required',
+      })
+      if (stripeError) {
+        setError(stripeError.message || 'The payment could not be completed.')
+        return
+      }
+      if (paymentIntent && ['succeeded', 'processing'].includes(paymentIntent.status)) {
+        await onPaid(paymentIntent.id)
+      } else {
+        setError('Your payment is still processing. Please call us before trying again so you are not charged twice.')
+      }
+    } catch (err) {
+      setError(err?.message || 'The payment could not be completed. Please try again or choose pay later.')
+    } finally {
       setBusy(false)
-      return
     }
-    if (paymentIntent && ['succeeded', 'processing'].includes(paymentIntent.status)) {
-      await onPaid(paymentIntent.id)
-    } else {
-      setError('Your payment is still processing. Please call us before trying again so you are not charged twice.')
-    }
-    setBusy(false)
   }
 
   return (
@@ -245,7 +255,7 @@ export default function Checkout() {
           ) : (
             <Elements key={clientSecret} stripe={stripePromise} options={{ clientSecret, appearance }}>
               <PayForm
-                clientSecret={clientSecret}
+
                 payTotal={payTotal}
                 email={draft.info.email.trim()}
                 onPaid={onPaid}
