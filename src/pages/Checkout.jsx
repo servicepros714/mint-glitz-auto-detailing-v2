@@ -131,10 +131,10 @@ export default function Checkout() {
   const applyCode = (raw) => {
     const code = raw.trim().toUpperCase()
     if (!code) return toast.error('Enter a code to apply.')
-    if (code !== PREPAY.code) return toast.error("That code isn't valid.")
-    setCoupon(PREPAY.code)
+    if (!discountFor(code)) return toast.error("That code isn't valid.")
+    setCoupon(code)
     setCouponInput('')
-    toast.success(`${money(PREPAY.off)} off applied.`)
+    toast.success(`${money(discountFor(code))} off applied.`)
   }
 
   const finish = (booking) => {

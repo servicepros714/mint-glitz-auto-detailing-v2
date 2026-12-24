@@ -1,4 +1,4 @@
-import { SERVICES, PREPAY } from '../config/site'
+import { SERVICES, COUPONS } from '../config/site'
 
 export const money = (n) => `$${Number(n).toLocaleString('en-US')}`
 
@@ -20,7 +20,7 @@ export const subtotal = (ids) =>
   ids.reduce((sum, id) => sum + (serviceById(id)?.price || 0), 0)
 
 export const discountFor = (coupon) =>
-  coupon && coupon.toUpperCase() === PREPAY.code ? PREPAY.off : 0
+  COUPONS[(coupon || '').toUpperCase()] || 0
 
 export const totalDue = (ids, coupon) =>
   Math.max(0, subtotal(ids) - discountFor(coupon))

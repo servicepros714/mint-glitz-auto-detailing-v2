@@ -105,6 +105,7 @@ export const SCHEDULE = {
 }
 
 export const PREPAY = { code: 'PREPAY', off: 15 }
+export const COUPONS = { [PREPAY.code]: PREPAY.off, XMAS: 25 } // must match worker/worker.js
 
 // Home page FAQ (also the FAQPage schema on /).
 export const FAQS = [

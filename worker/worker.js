@@ -32,7 +32,7 @@ const SERVICES = {
   premium: { name: 'Premium Detail', price: 200 },
   exterior: { name: 'Exterior Wash', price: 50 }, // add-on only
 }
-const COUPONS = { PREPAY: 15 }
+const COUPONS = { PREPAY: 15, XMAS: 25 }
 
 // Start times 8:00 AM - 5:00 PM, every 30 minutes, every day (must match src/lib/slots.js).
 const SLOT_START_MIN = 8 * 60
